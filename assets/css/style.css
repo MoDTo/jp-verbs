@@ -1,0 +1,444 @@
+/* Theme variables and safe-area setup */
+:root {
+  --bg: #eef1f6;
+  --surface: #fff;
+  --ink: #17213a;
+  --muted: #5b6784;
+  --line: #cfd6e4;
+  --accent: #2a4bd7;
+  --accent-ink: #fff;
+  --ok: #17794f;
+  --ok-bg: #e1f4ea;
+  --bad: #b8323a;
+  --bad-bg: #fbe6e7;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #11162a;
+    --surface: #1a2140;
+    --ink: #e8ecf8;
+    --muted: #9aa6c8;
+    --line: #2e3960;
+    --accent: #7f9bff;
+    --accent-ink: #0e1430;
+    --ok: #5fd3a0;
+    --ok-bg: #14382b;
+    --bad: #ff8b92;
+    --bad-bg: #3d1a20;
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg: #11162a;
+  --surface: #1a2140;
+  --ink: #e8ecf8;
+  --muted: #9aa6c8;
+  --line: #2e3960;
+  --accent: #7f9bff;
+  --accent-ink: #0e1430;
+  --ok: #5fd3a0;
+  --ok-bg: #14382b;
+  --bad: #ff8b92;
+  --bad-bg: #3d1a20;
+  color-scheme: dark;
+}
+
+/* Base layout */
+html {
+  scroll-padding-top: env(safe-area-inset-top, 0px);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 16px/1.7 "Noto Sans Thai", "Noto Sans Lao", "Zen Maru Gothic", system-ui, sans-serif;
+}
+
+main {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 20px 16px 48px;
+}
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+h1 {
+  font: 900 26px/1.3 "Zen Maru Gothic", "Noto Sans Thai", "Noto Sans Lao", sans-serif;
+  margin: 8px 0 2px;
+}
+
+.sub {
+  color: var(--muted);
+  margin: 0 0 16px;
+}
+
+/* Language switcher */
+.langs {
+  display: inline-flex;
+  border: 2px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--surface);
+  margin-top: 8px;
+  flex-shrink: 0;
+}
+
+.lang {
+  border: 0;
+  background: transparent;
+  padding: 6px 12px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--muted);
+  min-height: 36px;
+}
+
+.lang+.lang {
+  border-left: 1px solid var(--line);
+}
+
+.lang[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+/* Tabs and filter chips */
+.tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.tab {
+  flex: 1;
+  padding: 10px;
+  min-height: 44px;
+  border: 2px solid var(--line);
+  background: var(--surface);
+  border-radius: 12px;
+  font-weight: 600;
+}
+
+.tab[aria-selected="true"] {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+button:focus-visible,
+input:focus-visible,
+summary:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.chip {
+  padding: 6px 14px;
+  min-height: 38px;
+  border: 2px solid var(--line);
+  background: var(--surface);
+  border-radius: 999px;
+  font-family: "Zen Maru Gothic", "Noto Sans Thai", "Noto Sans Lao", sans-serif;
+  font-weight: 700;
+}
+
+.chip[aria-pressed="true"] {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* Quiz card */
+.card {
+  background: var(--surface);
+  border: 2px solid var(--line);
+  border-radius: 16px;
+  padding: 20px;
+  margin-bottom: 14px;
+}
+
+.q {
+  text-align: center;
+}
+
+.ask {
+  color: var(--muted);
+  margin: 0;
+}
+
+.big {
+  font: 900 clamp(44px, 14vw, 76px)/1.2 "Zen Maru Gothic", sans-serif;
+  margin: 4px 0 0;
+  letter-spacing: 0.04em;
+}
+
+.read {
+  font: 500 20px/1.4 "Zen Maru Gothic", sans-serif;
+  color: var(--muted);
+  min-height: 28px;
+}
+
+.meta {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  margin: 6px 0 14px;
+}
+
+.tag {
+  padding: 2px 12px;
+  border-radius: 999px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  font-size: 14px;
+}
+
+.target {
+  display: inline-block;
+  font: 700 18px "Zen Maru Gothic", "Noto Sans Thai", "Noto Sans Lao", sans-serif;
+  color: var(--accent-ink);
+  background: var(--accent);
+  padding: 2px 14px;
+  border-radius: 8px;
+  margin-bottom: 10px;
+}
+
+.row {
+  display: flex;
+  gap: 8px;
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.actions-wrap {
+  flex-wrap: wrap;
+}
+
+input[type="text"] {
+  flex: 1;
+  min-width: 0;
+  min-height: 48px;
+  font: 500 22px "Zen Maru Gothic", sans-serif;
+  padding: 10px 14px;
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+input[type="text"][readonly] {
+  opacity: 0.75;
+}
+
+.btn {
+  padding: 10px 18px;
+  min-height: 48px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 600;
+}
+
+.btn.ghost {
+  background: transparent;
+  color: var(--ink);
+  border: 2px solid var(--line);
+}
+
+/* Mobile responsive adjustments */
+@media (max-width: 520px) {
+  .card {
+    padding: 16px;
+  }
+
+  #qform.row {
+    flex-direction: column;
+  }
+
+  #qform .actions {
+    width: 100%;
+  }
+
+  #qform .actions .btn {
+    flex: 1;
+  }
+}
+
+/* Feedback and stats */
+.fb {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  text-align: left;
+}
+
+.fb.ok {
+  background: var(--ok-bg);
+  color: var(--ok);
+}
+
+.fb.ng {
+  background: var(--bad-bg);
+  color: var(--bad);
+}
+
+.fb b {
+  font: 700 22px "Zen Maru Gothic", sans-serif;
+}
+
+.fb p {
+  margin: 6px 0 0;
+  color: var(--ink);
+  font-size: 15px;
+}
+
+.stat {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  color: var(--muted);
+  font-size: 14px;
+  margin-bottom: 14px;
+}
+
+.stat button {
+  border: 0;
+  background: none;
+  color: var(--muted);
+  text-decoration: underline;
+  padding: 0;
+  font-size: 14px;
+}
+
+/* Lesson info table */
+details summary {
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.jp {
+  font-family: "Zen Maru Gothic", sans-serif;
+  font-weight: 500;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 10px 0;
+  font-size: 15px;
+}
+
+td {
+  border-top: 1px solid var(--line);
+  padding: 8px 6px;
+  vertical-align: top;
+}
+
+td:first-child {
+  white-space: nowrap;
+  font-weight: 600;
+  padding-right: 12px;
+}
+
+.ex {
+  margin: 6px 0 0;
+  padding-left: 12px;
+  border-left: 3px solid var(--accent);
+}
+
+.ex span {
+  display: block;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* Sentence ordering game */
+.slot {
+  min-height: 64px;
+  border: 2px dashed var(--line);
+  border-radius: 12px;
+  padding: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin: 12px 0;
+}
+
+.pool {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-height: 50px;
+  margin-bottom: 14px;
+}
+
+.w {
+  padding: 8px 14px;
+  min-height: 44px;
+  border: 2px solid var(--accent);
+  background: var(--surface);
+  color: var(--ink);
+  border-radius: 10px;
+  font: 700 20px "Zen Maru Gothic", sans-serif;
+}
+
+.slot .w {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+/* Utilities */
+.hide {
+  display: none;
+}
+
+label.opt {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  color: var(--muted);
+  font-size: 14px;
+  margin-bottom: 12px;
+  min-height: 36px;
+  cursor: pointer;
+}
