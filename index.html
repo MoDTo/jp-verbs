@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>ฝึกผันกริยาญี่ปุ่น</title>
+<meta name="claude:search" content="เว็บฝึกผันกริยาภาษาญี่ปุ่นสำหรับคนไทย พิมพ์ romaji แล้วระบบแปลงเป็นฮิรางานะให้ ฝึกรูป ます, て, ています, ない, た พร้อมอธิบายกฎและตัวอย่างประโยค และมีเกมเรียงคำเป็นประโยค ดีไซน์เป็นสมุดแบบฝึกหัดโทนน้ำเงินหมึก คล้ายแอปท่องศัพท์และแฟลชการ์ดภาษาญี่ปุ่น">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=Noto+Sans+Thai:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef1f6;--surface:#fff;--ink:#17213a;--muted:#5b6784;--line:#cfd6e4;--accent:#2a4bd7;--accent-ink:#fff;--ok:#17794f;--ok-bg:#e1f4ea;--bad:#b8323a;--bad-bg:#fbe6e7;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#11162a;--surface:#1a2140;--ink:#e8ecf8;--muted:#9aa6c8;--line:#2e3960;--accent:#7f9bff;--accent-ink:#0e1430;--ok:#5fd3a0;--ok-bg:#14382b;--bad:#ff8b92;--bad-bg:#3d1a20;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#11162a;--surface:#1a2140;--ink:#e8ecf8;--muted:#9aa6c8;--line:#2e3960;--accent:#7f9bff;--accent-ink:#0e1430;--ok:#5fd3a0;--ok-bg:#14382b;--bad:#ff8b92;--bad-bg:#3d1a20;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.7 "Noto Sans Thai","Zen Maru Gothic",system-ui,sans-serif}
+main{max-width:720px;margin:0 auto;padding:20px 16px 48px}
+h1{font:900 26px/1.3 "Zen Maru Gothic","Noto Sans Thai",sans-serif;margin:8px 0 2px}
+.sub{color:var(--muted);margin:0 0 16px}
+.tabs{display:flex;gap:8px;margin-bottom:16px}
+button{font:inherit;color:inherit;cursor:pointer}
+.tab{flex:1;padding:10px;border:2px solid var(--line);background:var(--surface);border-radius:12px;font-weight:600}
+.tab[aria-selected="true"]{border-color:var(--accent);background:var(--accent);color:var(--accent-ink)}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.chip{padding:6px 14px;border:2px solid var(--line);background:var(--surface);border-radius:999px;font-family:"Zen Maru Gothic","Noto Sans Thai",sans-serif;font-weight:700}
+.chip[aria-pressed="true"]{border-color:var(--accent);color:var(--accent)}
+.card{background:var(--surface);border:2px solid var(--line);border-radius:16px;padding:20px;margin-bottom:14px}
+.q{text-align:center}
+.ask{color:var(--muted);margin:0}
+.big{font:900 clamp(44px,14vw,76px)/1.2 "Zen Maru Gothic",sans-serif;margin:4px 0 0;letter-spacing:.04em}
+.read{font:500 20px/1.4 "Zen Maru Gothic",sans-serif;color:var(--muted);min-height:28px}
+.meta{display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap;margin:6px 0 14px}
+.tag{padding:2px 12px;border-radius:999px;background:var(--bg);border:1px solid var(--line);font-size:14px}
+.target{display:inline-block;font:700 18px "Zen Maru Gothic","Noto Sans Thai",sans-serif;color:var(--accent-ink);background:var(--accent);padding:2px 14px;border-radius:8px;margin-bottom:10px}
+.row{display:flex;gap:8px}
+input[type=text]{flex:1;min-width:0;font:500 22px "Zen Maru Gothic",sans-serif;padding:10px 14px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
+.btn{padding:10px 18px;border:0;border-radius:12px;background:var(--accent);color:var(--accent-ink);font-weight:600}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.fb{margin-top:14px;padding:12px 14px;border-radius:12px;text-align:left}
+.fb.ok{background:var(--ok-bg);color:var(--ok)}
+.fb.ng{background:var(--bad-bg);color:var(--bad)}
+.fb b{font:700 22px "Zen Maru Gothic",sans-serif}
+.fb p{margin:6px 0 0;color:var(--ink);font-size:15px}
+.stat{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;color:var(--muted);font-size:14px;margin-bottom:14px}
+.stat button{border:0;background:none;color:var(--muted);text-decoration:underline;padding:0;font-size:14px}
+details summary{font-weight:600;cursor:pointer}
+.jp{font-family:"Zen Maru Gothic",sans-serif;font-weight:500}
+table{border-collapse:collapse;width:100%;margin:10px 0;font-size:15px}
+td{border-top:1px solid var(--line);padding:8px 6px;vertical-align:top}
+td:first-child{white-space:nowrap;font-weight:600;padding-right:12px}
+.ex{margin:6px 0 0;padding-left:12px;border-left:3px solid var(--accent)}
+.ex span{display:block;color:var(--muted);font-size:14px}
+.slot{min-height:64px;border:2px dashed var(--line);border-radius:12px;padding:8px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}
+.pool{display:flex;flex-wrap:wrap;gap:8px;min-height:50px;margin-bottom:14px}
+.w{padding:8px 14px;border:2px solid var(--accent);background:var(--surface);color:var(--ink);border-radius:10px;font:700 20px "Zen Maru Gothic",sans-serif}
+.slot .w{background:var(--accent);color:var(--accent-ink)}
+.hide{display:none}
+label.opt{display:inline-flex;gap:6px;align-items:center;color:var(--muted);font-size:14px;margin-bottom:12px}
+</style>
+</head>
+<body>
+<main>
+<h1>ฝึกผันกริยาญี่ปุ่น</h1>
+<p class="sub">พิมพ์ตัวอักษรโรมาจิได้เลย ระบบแปลงเป็นฮิรางานะให้เอง</p>
+<div class="tabs" role="tablist">
+<button class="tab" role="tab" id="t1" aria-selected="true">ฝึกผันคำ</button>
+<button class="tab" role="tab" id="t2" aria-selected="false">เกมเรียงคำ</button>
+</div>
+
+<section id="p1">
+<div class="chips" id="chips"></div>
+<details class="card" id="info" open>
+<summary id="infoT"></summary>
+<div id="infoB"></div>
+</details>
+<div class="stat"><span id="stat"></span><button id="reset">ล้างคะแนน</button></div>
+<label class="opt"><input type="checkbox" id="hard"> ซ่อนกลุ่มกริยา (โหมดยาก)</label>
+<div class="card q">
+<p class="ask">เปลี่ยนเป็น</p>
+<span class="target" id="target"></span>
+<p class="big" id="big"></p>
+<p class="read" id="read"></p>
+<div class="meta"><span class="tag" id="th"></span><span class="tag" id="grp"></span></div>
+<div class="row">
+<input type="text" id="ans" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="" aria-label="คำตอบ">
+<button class="btn" id="go">ตรวจ</button>
+<button class="btn ghost" id="skip">ไม่รู้</button>
+</div>
+<div id="fb" class="fb hide" aria-live="polite"></div>
+</div>
+</section>
+
+<section id="p2" class="hide">
+<div class="stat"><span id="stat2"></span></div>
+<div class="card">
+<p class="ask">เรียงคำให้เป็นประโยคที่แปลว่า</p>
+<p style="font-weight:600;margin:4px 0 0" id="sth"></p>
+<div class="slot" id="slot" aria-label="ประโยคที่เรียงแล้ว"></div>
+<div class="pool" id="pool"></div>
+<div class="row" style="flex-wrap:wrap">
+<button class="btn" id="chk">ตรวจคำตอบ</button>
+<button class="btn ghost" id="shuf">สลับใหม่</button>
+<button class="btn ghost hide" id="nxt">ข้อต่อไป</button>
+</div>
+<div id="sfb" class="fb hide" aria-live="polite"></div>
+</div>
+</section>
+</main>
+
+<script>
+const $=s=>document.querySelector(s);
+
+/* ---------- ข้อมูลกริยา: [คานะ, คันจิ, ความหมาย, กลุ่ม, ข้อยกเว้น] ---------- */
+const verbs=[
+["たべる","食べる","กิน",2],["みる","見る","ดู",2],["おきる","起きる","ตื่นนอน",2],["ねる","寝る","นอน",2],
+["おしえる","教える","สอน",2],["おぼえる","覚える","จำ",2],["でる","出る","ออก",2],
+["のむ","飲む","ดื่ม",1],["いく","行く","ไป",1,{te:"いって"}],["かく","書く","เขียน",1],["はなす","話す","พูด",1],
+["まつ","待つ","รอ",1],["よむ","読む","อ่าน",1],["かう","買う","ซื้อ",1],["あそぶ","遊ぶ","เล่น",1],
+["しぬ","死ぬ","ตาย",1],["およぐ","泳ぐ","ว่ายน้ำ",1],["かえる","帰る","กลับ",1],["はしる","走る","วิ่ง",1],
+["ある","ある","มี (สิ่งของ)",1,{nai:"ない"}],["あう","会う","พบ",1],["とる","撮る","ถ่าย (รูป)",1],["きく","聞く","ฟัง",1],
+["する","する","ทำ",3],["くる","来る","มา",3],
+["あける","開ける","เปิด",2],["しめる","閉める","ปิด",2],["かける","かける","แขวน/โทร",2],["つける","つける","เปิด (ไฟ/เครื่อง)",2],
+["わすれる","忘れる","ลืม",2],["つかれる","疲れる","เหนื่อย",2],["おりる","降りる","ลง (จากรถ)",2],["あびる","浴びる","อาบ (น้ำ)",2],
+["いれる","入れる","ใส่เข้าไป",2],["かんがえる","考える","คิด",2],["こたえる","答える","ตอบ",2],["はじめる","始める","เริ่ม",2],
+["みせる","見せる","แสดงให้ดู",2],["やめる","やめる","เลิก",2],["かりる","借りる","ยืม",2],["きる","着る","สวม (เสื้อ)",2],["いる","いる","อยู่ (คน/สัตว์)",2],
+["あらう","洗う","ล้าง",1],["うたう","歌う","ร้องเพลง",1],["ならう","習う","เรียน (จากครู)",1],["つかう","使う","ใช้",1],
+["いう","言う","พูด/กล่าว",1],["おもう","思う","คิดว่า",1],["てつだう","手伝う","ช่วย",1],["あるく","歩く","เดิน",1],
+["はたらく","働く","ทำงาน",1],["ひく","弾く","เล่น (เครื่องดนตรี)",1],["ぬぐ","脱ぐ","ถอด",1],["いそぐ","急ぐ","รีบ",1],
+["かす","貸す","ให้ยืม",1],["おす","押す","กด/ผลัก",1],["もつ","持つ","ถือ",1],["たつ","立つ","ยืน",1],
+["よぶ","呼ぶ","เรียก",1],["えらぶ","選ぶ","เลือก",1],["やすむ","休む","พัก/หยุด",1],["すむ","住む","อาศัยอยู่",1],
+["すわる","座る","นั่ง",1],["のる","乗る","ขึ้น (รถ)",1],["つくる","作る","ทำ/สร้าง",1],["わかる","分かる","เข้าใจ",1],
+["とぶ","飛ぶ","บิน",1],["はいる","入る","เข้า",1],["しる","知る","รู้",1],
+["おちる","落ちる","ตก",2],["しらべる","調べる","ตรวจสอบ/ค้นหา",2],["とめる","止める","หยุด/จอด (สิ่งของ)",2],["あげる","あげる","ให้",2],
+["くれる","くれる","ให้ (ฉัน)",2],["おくれる","遅れる","สาย/ช้า",2],["つたえる","伝える","แจ้ง/บอกต่อ",2],["そだてる","育てる","เลี้ยงดู",2],
+["かたづける","片付ける","เก็บกวาด",2],["でかける","出かける","ออกไปข้างนอก",2],["ふえる","増える","เพิ่มขึ้น",2],["きえる","消える","หายไป/ดับ",2],
+["ならべる","並べる","จัดเรียง",2],["あつめる","集める","รวบรวม",2],["にげる","逃げる","หนี",2],
+["もらう","もらう","ได้รับ",1],["ちがう","違う","ต่างกัน/ผิด",1],["ひろう","拾う","เก็บ (ขึ้นมา)",1],["わらう","笑う","หัวเราะ",1],
+["なく","泣く","ร้องไห้",1],["ひらく","開く","เปิด (ออก)",1],["つく","着く","ถึง",1],["さがす","探す","ค้นหา",1],
+["だす","出す","ส่ง/นำออก",1],["けす","消す","ปิด/ลบ",1],["おくる","送る","ส่ง",1],["もどる","戻る","กลับมา",1],
+["わたる","渡る","ข้าม",1],["まがる","曲がる","เลี้ยว",1],["とまる","止まる","หยุด (เอง)",1],["ふる","降る","ตก (ฝน/หิมะ)",1],
+["おわる","終わる","จบ",1],["うる","売る","ขาย",1],["たのしむ","楽しむ","สนุกเพลิดเพลิน",1],["のぼる","登る","ปีน/ขึ้น",1]
+].map(([k,j,th,g,o])=>({k,j,th,g,o}));
+
+/* ---------- กฎการผัน ---------- */
+const I={う:"い",く:"き",ぐ:"ぎ",す:"し",つ:"ち",ぬ:"に",ぶ:"び",む:"み",る:"り"};
+const A={う:"わ",く:"か",ぐ:"が",す:"さ",つ:"た",ぬ:"な",ぶ:"ば",む:"ま",る:"ら"};
+const T={う:"って",つ:"って",る:"って",む:"んで",ぶ:"んで",ぬ:"んで",く:"いて",ぐ:"いで",す:"して"};
+const stem=v=>v.k.slice(0,-1), last=v=>v.k.slice(-1);
+const masu=v=>v.g===3?(v.k==="する"?"します":"きます"):v.g===2?stem(v)+"ます":stem(v)+I[last(v)]+"ます";
+const te=v=>v.o&&v.o.te?v.o.te:v.g===3?(v.k==="する"?"して":"きて"):v.g===2?stem(v)+"て":stem(v)+T[last(v)];
+const ta=v=>te(v).replace(/て$/,"た").replace(/で$/,"だ");
+const nai=v=>v.o&&v.o.nai?v.o.nai:v.g===3?(v.k==="する"?"しない":"こない"):v.g===2?stem(v)+"ない":stem(v)+A[last(v)]+"ない";
+const teiru=v=>te(v)+"います";
+const ms=v=>masu(v).slice(0,-2);
+const O={う:"お",く:"こ",ぐ:"ご",す:"そ",つ:"と",ぬ:"の",ぶ:"ぼ",む:"も",る:"ろ"};
+const E={う:"え",く:"け",ぐ:"げ",す:"せ",つ:"て",ぬ:"ね",ぶ:"べ",む:"め",る:"れ"};
+const ba=v=>v.g===3?(v.k==="する"?"すれば":"くれば"):v.g===2?stem(v)+"れば":stem(v)+E[last(v)]+"ば";
+const vol=v=>v.g===3?(v.k==="する"?"しよう":"こよう"):v.g===2?stem(v)+"よう":stem(v)+O[last(v)]+"う";
+const pot=v=>v.g===3?(v.k==="する"?"できる":"こられる"):v.g===2?stem(v)+"られる":stem(v)+E[last(v)]+"る";
+const same=t=>({1:t,2:t,3:t});
+
+const teRule={1:"ดูตัวท้ายของคำ: う つ る → って / む ぶ ぬ → んで / く → いて / ぐ → いで / す → して (ข้อยกเว้น: いく → いって)",2:"ตัด る แล้วเติม て เช่น たべる → たべて",3:"คำพิเศษ ต้องจำ: する → して / くる → きて"};
+const lessons={
+masu:{t:"ます形",to:"ます形",f:masu,
+ why:"รูปสุภาพ ใช้กับคนที่ไม่สนิท ผู้ใหญ่ ที่ทำงาน หรือคนแปลกหน้า ใช้ได้ทั้งเรื่องปกติ นิสัย และอนาคต",
+ rule:{1:"เปลี่ยนตัวท้ายเป็นแถว い แล้วเติม ます เช่น のむ → のみます",2:"ตัด る แล้วเติม ます เช่น たべる → たべます",3:"คำพิเศษ: する → します / くる → きます"},
+ ex:[["まいにち ごはんを たべます。","กินข้าวทุกวัน"],["あした ともだちに あいます。","พรุ่งนี้จะพบเพื่อน"]]},
+te:{t:"て形",to:"て形",f:te,
+ why:"ตัวเชื่อมประโยค ใช้ขอร้อง (〜てください) เล่าเหตุการณ์ต่อกัน (おきて、たべて、いきます) และเป็นฐานของ 〜ています, 〜てもいい ฯลฯ",
+ rule:teRule,
+ ex:[["ここに なまえを かいてください。","กรุณาเขียนชื่อตรงนี้"],["あさ おきて、ごはんを たべます。","ตื่นนอนแล้วก็กินข้าวเช้า"]]},
+teiru:{t:"〜ています",to:"〜ています",f:teiru,
+ why:"กำลังทำอยู่ (いま たべています) สภาพที่ยังต่อเนื่อง (すんでいます อาศัยอยู่) หรือสิ่งที่ทำเป็นประจำ (まいにち はしっています)",
+ rule:{1:"ผันเป็น て-form ก่อน (ดูกฎ て形) แล้วต่อ います เช่น よむ → よんで → よんでいます",2:"ตัด る เติม て แล้วต่อ います เช่น みる → みています",3:"して + います / きて + います"},
+ ex:[["いま ほんを よんでいます。","ตอนนี้กำลังอ่านหนังสือ"],["とうきょうに すんでいます。","อาศัยอยู่ที่โตเกียว"]]},
+nai:{t:"ない形",to:"ない形",f:nai,
+ why:"ปฏิเสธแบบไม่เป็นทางการ ใช้กับเพื่อนหรือครอบครัว และเป็นฐานของ 〜ないでください (อย่า...) กับ 〜なければならない (ต้อง...)",
+ rule:{1:"เปลี่ยนตัวท้ายเป็นแถว あ แล้วเติม ない (う → わ) เช่น かう → かわない ข้อยกเว้น: ある → ない",2:"ตัด る แล้วเติม ない เช่น たべる → たべない",3:"คำพิเศษ: する → しない / くる → こない"},
+ ex:[["さかなを たべない。","ไม่กินปลา"],["ここで しゃしんを とらないでください。","กรุณาอย่าถ่ายรูปที่นี่"]]},
+ta:{t:"た形",to:"た形",f:ta,
+ why:"อดีตแบบไม่เป็นทางการ ผันเหมือน て-form แต่เปลี่ยน て → た, で → だ ใช้กับเพื่อน ในบันทึก และเป็นฐานของ 〜たことがある (เคย...)",
+ rule:{1:"ผัน て-form ก่อน แล้วเปลี่ยน て → た, で → だ เช่น のむ → のんで → のんだ (ข้อยกเว้น: いく → いった)",2:"ตัด る เติม た เช่น たべる → たべた",3:"คำพิเศษ: する → した / くる → きた"},
+ ex:[["きのう えいがを みた。","เมื่อวานดูหนัง"],["にほんへ いったことが ある。","เคยไปญี่ปุ่น"]]},
+masen:{t:'ません',to:'ません (ไม่...)',f:v=>ms(v)+'ません',
+ why:'ปฏิเสธแบบสุภาพ ใช้กับคนที่ไม่สนิทหรือในที่ทำงาน',
+ rule:same('ผัน ます形 ก่อน แล้วเปลี่ยน ます → ません เช่น たべます → たべません'),
+ ex:[['にくを たべません。','ไม่กินเนื้อ'],['あした がっこうへ いきません。','พรุ่งนี้ไม่ไปโรงเรียน']]},
+mashita:{t:'ました',to:'ました (อดีต สุภาพ)',f:v=>ms(v)+'ました',
+ why:'อดีตแบบสุภาพ (...แล้ว / ได้...ไปแล้ว)',
+ rule:same('ผัน ます形 ก่อน แล้วเปลี่ยน ます → ました เช่น のみます → のみました'),
+ ex:[['きのう えいがを みました。','เมื่อวานดูหนัง'],['けさ ろくじに おきました。','เช้านี้ตื่นหกโมง']]},
+masendeshita:{t:'ませんでした',to:'ませんでした (ไม่ได้... อดีต สุภาพ)',f:v=>ms(v)+'ませんでした',
+ why:'ปฏิเสธในอดีตแบบสุภาพ (ไม่ได้...)',
+ rule:same('ผัน ます形 ก่อน แล้วต่อ ませんでした เช่น たべます → たべませんでした'),
+ ex:[['きのうは なにも たべませんでした。','เมื่อวานไม่ได้กินอะไรเลย'],['せんしゅう がっこうへ いきませんでした。','สัปดาห์ที่แล้วไม่ได้ไปโรงเรียน']]},
+mashou:{t:'ましょう',to:'ましょう (...กันเถอะ)',f:v=>ms(v)+'ましょう',
+ why:'ชวนทำด้วยกันอย่างสุภาพ (...กันเถอะ) มักใช้คู่กับ いっしょに',
+ rule:same('ผัน ます形 ก่อน แล้วเปลี่ยน ます → ましょう เช่น いきます → いきましょう'),
+ ex:[['いっしょに ごはんを たべましょう。','ไปกินข้าวด้วยกันเถอะ'],['ここで すこし やすみましょう。','พักตรงนี้สักครู่เถอะ']]},
+tai:{t:'〜たい',to:'〜たい (อยาก...)',f:v=>ms(v)+'たい',skip:v=>['ある','わかる'].includes(v.k),
+ why:'อยากทำ... ใช้บอกความต้องการของผู้พูด หรือถามความต้องการของอีกฝ่าย',
+ rule:same('ผัน ます形 ก่อน ตัด ます แล้วเติม たい เช่น のみます → のみたい'),
+ ex:[['にほんへ いきたい。','อยากไปญี่ปุ่น'],['なにか のみたいですか。','อยากดื่มอะไรไหม']]},
+nakatta:{t:'なかった',to:'なかった (ไม่ได้... อดีต)',f:v=>nai(v).replace(/い$/,'かった'),
+ why:'อดีตของรูปปฏิเสธแบบไม่เป็นทางการ (ไม่ได้...) ใช้กับเพื่อนหรือในบันทึก',
+ rule:same('ผัน ない形 ก่อน แล้วเปลี่ยน ない → なかった เช่น たべない → たべなかった (ある → なかった)'),
+ ex:[['きのうは なにも たべなかった。','เมื่อวานไม่ได้กินอะไรเลย'],['あのとき よく わからなかった。','ตอนนั้นไม่ค่อยเข้าใจ']]},
+nakereba:{t:'なければなりません',to:'なければなりません (ต้อง...)',f:v=>nai(v).replace(/い$/,'ければなりません'),
+ why:'ต้องทำ... (หน้าที่หรือความจำเป็น) ใช้ได้ทั้งเรื่องที่ต้องทำจริงและกฎระเบียบ',
+ rule:same('ผัน ない形 ก่อน แล้วเปลี่ยน ない → なければなりません เช่น のまない → のまなければなりません'),
+ ex:[['あした はやく おきなければなりません。','พรุ่งนี้ต้องตื่นเช้า'],['くすりを のまなければなりません。','ต้องกินยา']]},
+naide:{t:'ないでください',to:'ないでください (กรุณาอย่า...)',f:v=>nai(v)+'でください',
+ why:'ขอร้องไม่ให้ทำ (กรุณาอย่า...)',
+ rule:same('ผัน ない形 ก่อน แล้วต่อ でください เช่น とらない → とらないでください'),
+ ex:[['ここで しゃしんを とらないでください。','กรุณาอย่าถ่ายรูปที่นี่'],['わすれないでください。','กรุณาอย่าลืม']]},
+tekudasai:{t:'てください',to:'てください (กรุณา...)',f:v=>te(v)+'ください',
+ why:'ขอร้องหรือสั่งอย่างสุภาพ (กรุณา...)',
+ rule:{1:'ผัน て-form ก่อน (ดูกฎ て形) แล้วต่อ ください เช่น かく → かいて → かいてください',2:'ตัด る เติม て แล้วต่อ ください',3:'して + ください / きて + ください'},
+ ex:[['ここに なまえを かいてください。','กรุณาเขียนชื่อตรงนี้'],['ちょっと まってください。','กรุณารอสักครู่']]},
+temoii:{t:'てもいいです',to:'てもいいです (...ได้)',f:v=>te(v)+'もいいです',
+ why:'ขออนุญาตหรืออนุญาต (ทำ...ได้) เปลี่ยนเป็นคำถามด้วย か เช่น すわってもいいですか (นั่งได้ไหม)',
+ rule:{1:'ผัน て-form ก่อน แล้วต่อ もいいです เช่น すわる → すわって → すわってもいいです',2:'ตัด る เติม て แล้วต่อ もいいです',3:'して / きて + もいいです'},
+ ex:[['ここに すわってもいいですか。','นั่งตรงนี้ได้ไหม'],['しゃしんを とってもいいです。','ถ่ายรูปได้']]},
+tewa:{t:'てはいけません',to:'てはいけません (ห้าม...)',f:v=>te(v)+'はいけません',
+ why:'ห้ามทำ... ใช้กับกฎ ป้ายห้าม หรือผู้ใหญ่ตักเตือน',
+ rule:{1:'ผัน て-form ก่อน แล้วต่อ はいけません เช่น のむ → のんで → のんではいけません',2:'ตัด る เติม て แล้วต่อ はいけません',3:'して / きて + はいけません'},
+ ex:[['ここで たばこを すってはいけません。','ห้ามสูบบุหรี่ที่นี่'],['よる おそくまで あそんではいけません。','ห้ามเล่นจนดึก']]},
+koto:{t:'ことができます',to:'ことができます (...ได้)',f:v=>v.k+'ことができます',
+ why:'ทำ...ได้ (ความสามารถหรือความเป็นไปได้) ใช้รูปพจนานุกรมนำหน้า',
+ rule:same('ไม่ต้องผัน ใช้รูปพจนานุกรมตรงๆ แล้วต่อ ことができます เช่น はなす → はなすことができます'),
+ ex:[['にほんごを はなすことができます。','พูดภาษาญี่ปุ่นได้'],['ここで およぐことが できません。','ว่ายน้ำตรงนี้ไม่ได้']]},
+takoto:{t:'たことがあります',to:'たことがあります (เคย...)',f:v=>ta(v)+'ことがあります',
+ why:'เคยทำ... (ประสบการณ์ในอดีต) เปลี่ยนเป็นปฏิเสธได้เป็น たことがありません (ไม่เคย...)',
+ rule:{1:'ผัน た形 ก่อน (ดูกฎ た形) แล้วต่อ ことがあります เช่น いく → いった → いったことがあります',2:'ตัด る เติม た แล้วต่อ ことがあります',3:'した / きた + ことがあります'},
+ ex:[['ふじさんに のぼったことが あります。','เคยปีนภูเขาไฟฟูจิ'],['すしを たべたことが ありません。','ไม่เคยกินซูชิ']]},
+nagara:{t:'ながら',to:'ながら (...ไปด้วย)',f:v=>ms(v)+'ながら',
+ why:'ทำสองอย่างพร้อมกัน (...ไปด้วย...ไปด้วย) การกระทำหลักอยู่หลัง ながら',
+ rule:same('ผัน ます形 ก่อน ตัด ます แล้วเติม ながら เช่น ききます → ききながら'),
+ ex:[['おんがくを ききながら あるきます。','เดินไปฟังเพลงไป'],['ごはんを たべながら テレビを みます。','กินข้าวไปดูทีวีไป']]},
+ba:{t:'ば形',to:'ば形 (ถ้า...)',f:ba,
+ why:'เงื่อนไข (ถ้า... ก็...) ใช้กับสิ่งที่เป็นเหตุผลตามธรรมชาติ และใช้ในสำนวนแนะนำ เช่น 〜ばいい (ทำ...ก็ดี)',
+ rule:{1:'เปลี่ยนตัวท้ายเป็นแถว え แล้วเติม ば เช่น のむ → のめば',2:'ตัด る แล้วเติม れば เช่น たべる → たべれば',3:'คำพิเศษ: する → すれば / くる → くれば'},
+ ex:[['やすめば なおります。','ถ้าพักก็จะหาย'],['いそげば まにあいます。','ถ้ารีบก็ทัน']]},
+vol:{t:'意向形',to:'意向形 (...กันเถอะ แบบสนิท)',f:vol,skip:v=>['ある','わかる','しる'].includes(v.k),
+ why:'ชวนหรือบอกว่าตั้งใจจะทำ (แบบไม่เป็นทางการ เทียบกับ ましょう) และใช้ใน 〜(よ)うと思う (คิดว่าจะ...)',
+ rule:{1:'เปลี่ยนตัวท้ายเป็นแถว お แล้วเติม う เช่น のむ → のもう',2:'ตัด る แล้วเติม よう เช่น たべる → たべよう',3:'คำพิเศษ: する → しよう / くる → こよう'},
+ ex:[['いっしょに かえろう。','กลับด้วยกันเถอะ'],['らいねん にほんへ いこうと おもう。','คิดว่าปีหน้าจะไปญี่ปุ่น']]},
+pot:{t:'可能形',to:'可能形 (...ได้)',f:pot,skip:v=>['ある','わかる','しる'].includes(v.k),
+ why:'ทำ...ได้ (ความสามารถ) แบบกระชับกว่า ことができます ผลลัพธ์ผันต่อเหมือนกริยากลุ่ม 2 ได้',
+ rule:{1:'เปลี่ยนตัวท้ายเป็นแถว え แล้วเติม る เช่น よむ → よめる',2:'ตัด る แล้วเติม られる เช่น たべる → たべられる',3:'คำพิเศษ: する → できる / くる → こられる'},
+ ex:[['にほんごが はなせます。','พูดภาษาญี่ปุ่นได้'],['ひとりで たべられる。','กินคนเดียวได้']]}
+};
+const grpName={1:"กลุ่ม 1 (ผันแถวเสียง)",2:"กลุ่ม 2 (ตัด る)",3:"กลุ่ม 3 (คำพิเศษ)"};
+
+/* ---------- โรมาจิ → ฮิรางานะ ---------- */
+const rows={"":"あいうえお",k:"かきくけこ",s:"さしすせそ",t:"たちつてと",n:"なにぬねの",h:"はひふへほ",m:"まみむめも",r:"らりるれろ",g:"がぎぐげご",z:"ざじずぜぞ",d:"だぢづでど",b:"ばびぶべぼ",p:"ぱぴぷぺぽ"};
+const M={};
+for(const c in rows)[..."aiueo"].forEach((v,i)=>M[c+v]=rows[c][i]);
+Object.assign(M,{ya:"や",yu:"ゆ",yo:"よ",wa:"わ",wo:"を",nn:"ん",shi:"し",chi:"ち",tsu:"つ",fu:"ふ",ji:"じ"});
+const yo={sh:"し",ch:"ち",j:"じ",ky:"き",gy:"ぎ",ny:"に",hy:"ひ",my:"み",ry:"り",by:"び",py:"ぴ"};
+for(const c in yo){M[c+"a"]=yo[c]+"ゃ";M[c+"u"]=yo[c]+"ゅ";M[c+"o"]=yo[c]+"ょ"}
+function toKana(s,fin){
+ s=s.toLowerCase();let o="",i=0;
+ while(i<s.length){
+  const c=s[i];
+  if(!/[a-z]/.test(c)){o+=c;i++;continue}
+  if(c===s[i+1]&&!"aiueon".includes(c)){o+="っ";i++;continue}
+  let hit=false;
+  for(const L of [3,2]){const k=s.substr(i,L);if(M[k]){o+=M[k];i+=L;hit=true;break}}
+  if(hit)continue;
+  if(M[c]){o+=M[c];i++;continue}
+  if(c==="n"&&(i+1<s.length?!"aiueoy".includes(s[i+1]):fin)){o+="ん";i++;continue}
+  o+=c;i++;
+ }
+ return o;
+}
+
+/* ---------- ที่เก็บคะแนน (เก็บในเบราว์เซอร์ของคุณเอง) ---------- */
+let S={ok:0,ng:0,streak:0,miss:{},sok:0,sng:0};
+try{const r=localStorage.getItem("jpverb");if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
+const save=()=>{try{localStorage.setItem("jpverb",JSON.stringify(S))}catch(e){}};
+
+/* ---------- แท็บ ---------- */
+function tab(n){
+ $("#p1").classList.toggle("hide",n!==1);$("#p2").classList.toggle("hide",n!==2);
+ $("#t1").setAttribute("aria-selected",n===1);$("#t2").setAttribute("aria-selected",n===2);
+ if(n===2&&!sent)newSentence();
+}
+$("#t1").onclick=()=>tab(1);$("#t2").onclick=()=>tab(2);
+
+/* ---------- โหมดฝึกผันคำ ---------- */
+let L="masu",Q="masu",cur=null,done=false,prev=null;
+function drawChips(){
+ $("#chips").innerHTML="";
+ for(const k in lessons){
+  const b=document.createElement("button");b.className="chip";b.textContent=lessons[k].t;
+  b.setAttribute("aria-pressed",k===L);b.onclick=()=>{L=k;drawChips();ask()};
+  $("#chips").appendChild(b);
+ }
+ const r=document.createElement("button");r.className="chip";r.textContent="สุ่มทุกแบบ";
+ r.setAttribute("aria-pressed",L==="random");r.onclick=()=>{L="random";drawChips();ask()};
+ $("#chips").appendChild(r);
+}
+function drawInfo(){
+ const l=lessons[Q];
+ $("#infoT").textContent="วิธีใช้และกฎของ "+l.t;
+ $("#infoB").innerHTML="<p></p><table></table><div></div>";
+ $("#infoB p").textContent=l.why;
+ $("#infoB table").innerHTML=[1,2,3].map(g=>"<tr><td>"+grpName[g]+"</td><td>"+l.rule[g]+"</td></tr>").join("");
+ $("#infoB div").innerHTML=l.ex.map(e=>'<p class="ex"><span class="jp" style="color:var(--ink);font-size:18px">'+e[0]+"</span><span>"+e[1]+"</span></p>").join("");
+}
+function pick(){
+ const sk=lessons[Q].skip;
+ const w=verbs.map(v=>v===prev||(sk&&sk(v))?0:1+3*(S.miss[Q+v.k]||0));
+ let r=Math.random()*w.reduce((a,b)=>a+b,0);
+ for(let i=0;i<verbs.length;i++){r-=w[i];if(r<=0)return verbs[i]}
+ return verbs[0];
+}
+function ask(){
+ const ks=Object.keys(lessons);
+ Q=L==="random"?ks[Math.floor(Math.random()*ks.length)]:L;
+ drawInfo();
+ cur=pick();prev=cur;done=false;
+ $("#target").textContent=lessons[Q].to;
+ $("#big").textContent=cur.j;
+ $("#read").textContent=cur.j===cur.k?"":cur.k;
+ $("#th").textContent=cur.th;
+ $("#grp").textContent=grpName[cur.g];
+ $("#grp").classList.toggle("hide",$("#hard").checked);
+ $("#ans").value="";$("#ans").disabled=false;$("#go").textContent="ตรวจ";$("#skip").classList.remove("hide");$("#ans").placeholder="";
+ $("#fb").className="fb hide";$("#ans").focus({preventScroll:true});
+ stat();
+}
+function stat(){
+ const n=S.ok+S.ng;
+ $("#stat").textContent="ถูก "+S.ok+" จาก "+n+" ข้อ · ถูกติดกัน "+S.streak;
+ $("#stat2").textContent="เรียงถูก "+S.sok+" จาก "+(S.sok+S.sng)+" ข้อ";
+}
+let lock=0;
+function check(skip){
+ if(done){if(Date.now()<lock)return;ask();return}
+ const l=lessons[Q],want=l.f(cur),got=skip===true?"":toKana($("#ans").value,true).replace(/\s/g,"");
+ if(!got&&skip!==true){$("#ans").placeholder="พิมพ์คำตอบก่อน หรือกด ไม่รู้ เพื่อดูเฉลย";$("#ans").focus();return}
+ const alt=cur.j===cur.k?want:cur.g===3?want.replace(/^[きこく]/,"来"):cur.j.slice(0,-1)+want.slice(cur.k.length-1);
+ const key=Q+cur.k,ok=got===want||got===alt;
+ if(ok){S.ok++;S.streak++;if(S.miss[key])S.miss[key]--}
+ else{S.ng++;S.streak=0;S.miss[key]=(S.miss[key]||0)+1}
+ save();done=true;lock=Date.now()+500;$("#ans").disabled=true;$("#go").textContent="ข้อต่อไป";$("#skip").classList.add("hide");
+ const ex=l.ex[Math.floor(Math.random()*l.ex.length)];
+ const fb=$("#fb");fb.className="fb "+(ok?"ok":"ng");
+ fb.innerHTML="<strong>"+(ok?"✓ ถูกต้อง":"✗ ผิด")+"</strong>"+
+  (ok||!got?"":'<p>คุณตอบ: <span class="jp" id="mine"></span></p>')+
+  '<p>เฉลย: <b class="jp">'+want+"</b>"+(alt!==want?' หรือ <span class="jp">'+alt+"</span>":"")+"</p><p>"+grpName[cur.g]+": "+l.rule[cur.g]+"</p>"+
+  '<p class="jp">'+ex[0]+" <span style=\"color:var(--muted)\">"+ex[1]+"</span></p>";
+ if(!ok&&got)$("#mine").textContent=got;
+ stat();fb.scrollIntoView({block:"nearest",behavior:"smooth"});setTimeout(()=>$("#go").focus({preventScroll:true}),0);
+}
+$("#go").onclick=()=>check();$("#skip").onclick=()=>check(true);
+$("#ans").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.isComposing){e.preventDefault();check()}});
+$("#ans").addEventListener("input",e=>{const v=toKana(e.target.value,false);if(v!==e.target.value)e.target.value=v});
+$("#hard").onchange=()=>$("#grp").classList.toggle("hide",$("#hard").checked);
+$("#reset").onclick=()=>{S={ok:0,ng:0,streak:0,miss:{},sok:0,sng:0};save();stat()};
+
+/* ---------- เกมเรียงคำ ---------- */
+const sentences=[
+[["わたしは","まいにち","ごはんを","たべます"],"ฉันกินข้าวทุกวัน"],
+[["いま","ほんを","よんでいます"],"ตอนนี้กำลังอ่านหนังสืออยู่"],
+[["あした","ともだちと","えいがを","みます"],"พรุ่งนี้จะดูหนังกับเพื่อน"],
+[["きのう","うちへ","かえりました"],"เมื่อวานกลับบ้าน"],
+[["ここに","なまえを","かいてください"],"กรุณาเขียนชื่อตรงนี้"],
+[["わたしは","にくを","たべません"],"ฉันไม่กินเนื้อ"],
+[["まだ","しゅくだいを","していません"],"ยังไม่ได้ทำการบ้าน"],
+[["けさ","ろくじに","おきました"],"เช้านี้ตื่นหกโมง"],
+[["にほんごを","べんきょうしています"],"กำลังเรียนภาษาญี่ปุ่นอยู่"],
+[["ここで","しゃしんを","とらないでください"],"กรุณาอย่าถ่ายรูปที่นี่"],
+[["まいあさ","こうえんを","あるきます"],"เดินในสวนทุกเช้า"],
+[["ともだちに","てがみを","かきました"],"เขียนจดหมายถึงเพื่อน"],
+[["あした","ろくじに","おきません"],"พรุ่งนี้ไม่ตื่นหกโมง"],
+[["いま","みずを","のんでいます"],"ตอนนี้กำลังดื่มน้ำ"],
+[["ドアを","しめてください"],"กรุณาปิดประตู"],
+[["バスに","のりました"],"ขึ้นรถบัสแล้ว"],
+[["まいにち","しんぶんを","よみます"],"อ่านหนังสือพิมพ์ทุกวัน"],
+[["いえに","かえってから","シャワーを","あびます"],"กลับบ้านแล้วค่อยอาบน้ำ"],
+[["このみちを","まがってください"],"กรุณาเลี้ยวตรงถนนนี้"],
+[["きょうは","なにも","たべていません"],"วันนี้ยังไม่ได้กินอะไรเลย"],
+[["ともだちに","でんわを","かけました"],"โทรหาเพื่อน"],
+[["あした","がっこうへ","いきません"],"พรุ่งนี้ไม่ไปโรงเรียน"]
+];
+let sent=null,pool=[],slot=[],sdone=false;
+function shuffle(a){const key=x=>x.map(c=>c.i).join();let b,n=0;do{b=[...a].sort(()=>Math.random()-.5);n++}while(a.length>1&&key(b)===key(a)&&n<50);return b}
+function newSentence(){
+ let n;do{n=sentences[Math.floor(Math.random()*sentences.length)]}while(n===sent&&sentences.length>1);
+ sent=n;sdone=false;slot=[];pool=shuffle(n[0].map((w,i)=>({w,i})));
+ $("#sth").textContent=n[1];$("#sfb").className="fb hide";
+ $("#chk").classList.remove("hide");$("#nxt").classList.add("hide");$("#shuf").classList.remove("hide");
+ drawSort();
+}
+function drawSort(){
+ for(const [el,arr,other] of [[$("#pool"),pool,slot],[$("#slot"),slot,pool]]){
+  el.innerHTML="";
+  arr.forEach((c,idx)=>{
+   const b=document.createElement("button");b.className="w";b.textContent=c.w;
+   b.onclick=()=>{if(sdone)return;other.push(arr.splice(idx,1)[0]);drawSort()};
+   el.appendChild(b);
+  });
+ }
+}
+$("#shuf").onclick=()=>{if(sdone)return;pool=shuffle([...pool,...slot.splice(0)]);drawSort()};
+$("#chk").onclick=()=>{
+ if(pool.length||!slot.length){$("#sfb").className="fb ng";$("#sfb").textContent="ใส่คำให้ครบทุกคำก่อน";return}
+ const ok=slot.every((c,i)=>c.i===i);
+ sdone=true;ok?S.sok++:S.sng++;save();stat();
+ const fb=$("#sfb");fb.className="fb "+(ok?"ok":"ng");
+ fb.innerHTML="<strong>"+(ok?"✓ ถูกต้อง":"✗ ผิด")+"</strong>"+
+  (ok?"":'<p>คุณเรียง: <span class="jp">'+slot.map(c=>c.w).join(" ")+"</span></p>")+
+  '<p>เฉลย: <b class="jp">'+sent[0].join(" ")+"</b></p><p>"+sent[1]+"</p>";
+ $("#chk").classList.add("hide");$("#shuf").classList.add("hide");$("#nxt").classList.remove("hide");
+};
+$("#nxt").onclick=newSentence;
+
+drawChips();ask();
+</script>
+</body>
+</html>
