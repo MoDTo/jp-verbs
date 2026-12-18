@@ -1,31 +1,32 @@
 <!DOCTYPE html>
-<html lang="th">
+<html lang="en">
 <head>
 <meta charset="utf-8">
-<title>ฝึกผันกริยาญี่ปุ่น</title>
-<meta name="claude:search" content="เว็บฝึกผันกริยาภาษาญี่ปุ่นสำหรับคนไทย พิมพ์ romaji แล้วระบบแปลงเป็นฮิรางานะให้ ฝึกรูป ます, て, ています, ない, た พร้อมอธิบายกฎและตัวอย่างประโยค และมีเกมเรียงคำเป็นประโยค ดีไซน์เป็นสมุดแบบฝึกหัดโทนน้ำเงินหมึก คล้ายแอปท่องศัพท์และแฟลชการ์ดภาษาญี่ปุ่น">
+<title>Japanese Verb Conjugation</title>
+<meta name="claude:search" content="Japanese verb conjugation practice app with automatic romaji-to-hiragana conversion, rules and examples for ます, て, ています, ない, た forms, plus a sentence builder game. Supports EN, TH, and LA.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=Noto+Sans+Thai:wght@400;600&family=Noto+Sans+Lao:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=Noto+Sans+Thai:wght@400;600;700&family=Noto+Sans+Lao:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
 <main>
 <header class="top">
 <div>
-<h1 id="appTitle">ฝึกผันกริยาญี่ปุ่น</h1>
-<p class="sub" id="appSub">พิมพ์ตัวอักษรโรมาจิได้เลย ระบบแปลงเป็นฮิรางานะให้เอง</p>
+<h1 id="appTitle">Japanese Verb Conjugation</h1>
+<p class="sub" id="appSub">Type in romaji — automatically converts to hiragana</p>
 </div>
 <div class="langs" role="group" aria-label="Language">
-<button type="button" class="lang" data-lang="th" aria-pressed="true">TH</button>
+<button type="button" class="lang" data-lang="en" aria-pressed="true">EN</button>
 <button type="button" class="lang" data-lang="la" aria-pressed="false">LA</button>
-<button type="button" class="lang" data-lang="en" aria-pressed="false">EN</button>
+<button type="button" class="lang" data-lang="th" aria-pressed="false">TH</button>
+
 </div>
 </header>
 
 <div class="tabs" role="tablist">
-<button type="button" class="tab" role="tab" id="t1" aria-selected="true">ฝึกผันคำ</button>
-<button type="button" class="tab" role="tab" id="t2" aria-selected="false">เกมเรียงคำ</button>
+<button type="button" class="tab" role="tab" id="t1" aria-selected="true">Practice</button>
+<button type="button" class="tab" role="tab" id="t2" aria-selected="false">Sentence Builder</button>
 </div>
 
 <section id="p1">
@@ -34,19 +35,19 @@
 <summary id="infoT"></summary>
 <div id="infoB"></div>
 </details>
-<div class="stat"><span id="stat"></span><button type="button" id="reset">ล้างคะแนน</button></div>
-<label class="opt"><input type="checkbox" id="hard"> <span id="hardLabel">ซ่อนกลุ่มกริยา (โหมดยาก)</span></label>
+<div class="stat"><span id="stat"></span><button type="button" id="reset">Reset Score</button></div>
+<label class="opt"><input type="checkbox" id="hard"> <span id="hardLabel">Hide verb group (Hard mode)</span></label>
 <div class="card q">
-<p class="ask" id="askLabel">เปลี่ยนเป็น</p>
+<p class="ask" id="askLabel">Conjugate to</p>
 <span class="target" id="target"></span>
 <p class="big" id="big"></p>
 <p class="read" id="read"></p>
 <div class="meta"><span class="tag" id="th"></span><span class="tag" id="grp"></span></div>
 <form id="qform" class="row" novalidate>
-<input type="text" id="ans" inputmode="text" enterkeyhint="go" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="" aria-label="คำตอบ">
+<input type="text" id="ans" inputmode="text" enterkeyhint="go" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="" aria-label="Answer">
 <div class="actions">
-<button type="submit" class="btn" id="go">ตรวจ</button>
-<button type="button" class="btn ghost" id="skip">ไม่รู้</button>
+<button type="submit" class="btn" id="go">Check</button>
+<button type="button" class="btn ghost" id="skip">Skip</button>
 </div>
 </form>
 <div id="fb" class="fb hide" aria-live="polite"></div>
@@ -56,14 +57,14 @@
 <section id="p2" class="hide">
 <div class="stat"><span id="stat2"></span></div>
 <div class="card">
-<p class="ask" id="sortAskLabel">เรียงคำให้เป็นประโยคที่แปลว่า</p>
+<p class="ask" id="sortAskLabel">Arrange the words to mean</p>
 <p style="font-weight:600;margin:4px 0 0" id="sth"></p>
-<div class="slot" id="slot" aria-label="ประโยคที่เรียงแล้ว"></div>
+<div class="slot" id="slot" aria-label="Arranged sentence"></div>
 <div class="pool" id="pool"></div>
 <div class="row actions-wrap">
-<button type="button" class="btn" id="chk">ตรวจคำตอบ</button>
-<button type="button" class="btn ghost" id="shuf">สลับใหม่</button>
-<button type="button" class="btn ghost hide" id="nxt">ข้อต่อไป</button>
+<button type="button" class="btn" id="chk">Check Answer</button>
+<button type="button" class="btn ghost" id="shuf">Shuffle</button>
+<button type="button" class="btn ghost hide" id="nxt">Next</button>
 </div>
 <div id="sfb" class="fb hide" aria-live="polite"></div>
 </div>

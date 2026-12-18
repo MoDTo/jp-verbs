@@ -9,7 +9,7 @@ let verbs = [];
 let lessons = {};
 let sentences = [];
 let i18n = {};
-let lang = "th";
+let lang = "en";
 
 try {
   const savedLang = localStorage.getItem("jpverb_lang");
@@ -85,6 +85,7 @@ function applyLanguage() {
     $("#th").textContent = cur.meanings[lang];
     $("#grp").textContent = grpLabel(cur.g);
     $("#go").textContent = done ? t("next") : t("check");
+    if ($("#ans").placeholder) $("#ans").placeholder = t("ansHint");
     if (done && lastQuizResult) {
       renderQuizFeedback(lastQuizResult);
     }
@@ -177,17 +178,30 @@ function drawInfo() {
     .join("");
 }
 
+const RECENT_VERB_LIMIT = 12;
+let recentVerbs = [];
+
 function pick() {
   const sk = lessons[Q].skip;
-  const w = verbs.map((v) =>
-    v === prev || (sk && sk(v)) ? 0 : 1 + 3 * (S.miss[Q + v.k] || 0)
-  );
-  let r = Math.random() * w.reduce((a, b) => a + b, 0);
+  const eligible = verbs.filter((v) => !(sk && sk(v)));
+  const maxRecent = Math.min(RECENT_VERB_LIMIT, Math.max(0, eligible.length - 1));
+  const blocked = new Set(recentVerbs.slice(-maxRecent));
+
+  const w = verbs.map((v) => {
+    if (sk && sk(v)) return 0;
+    if (blocked.has(v.k)) return 0;
+    return 1 + 3 * (S.miss[Q + v.k] || 0);
+  });
+
+  const total = w.reduce((a, b) => a + b, 0);
+  if (total <= 0) return eligible[0] || verbs[0];
+
+  let r = Math.random() * total;
   for (let i = 0; i < verbs.length; i++) {
     r -= w[i];
     if (r <= 0) return verbs[i];
   }
-  return verbs[0];
+  return eligible[0] || verbs[0];
 }
 
 function ask() {
@@ -196,6 +210,10 @@ function ask() {
   drawInfo();
   cur = pick();
   prev = cur;
+  recentVerbs.push(cur.k);
+  if (recentVerbs.length > RECENT_VERB_LIMIT) {
+    recentVerbs.shift();
+  }
   done = false;
   lastQuizResult = null;
   $("#target").textContent = lessons[Q].to[lang];
@@ -391,11 +409,26 @@ function shuffle(a) {
   return b;
 }
 
+let sentenceDeck = [];
+
+function refillSentenceDeck() {
+  sentenceDeck = sentences.map((_, i) => i);
+  for (let i = sentenceDeck.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [sentenceDeck[i], sentenceDeck[j]] = [sentenceDeck[j], sentenceDeck[i]];
+  }
+  // Prevent immediate repeat across deck boundary
+  if (sentenceDeck.length > 1 && sentences[sentenceDeck[sentenceDeck.length - 1]] === sent) {
+    [sentenceDeck[0], sentenceDeck[sentenceDeck.length - 1]] = [
+      sentenceDeck[sentenceDeck.length - 1],
+      sentenceDeck[0],
+    ];
+  }
+}
+
 function newSentence() {
-  let n;
-  do {
-    n = sentences[Math.floor(Math.random() * sentences.length)];
-  } while (n === sent && sentences.length > 1);
+  if (!sentenceDeck.length) refillSentenceDeck();
+  const n = sentences[sentenceDeck.pop()];
   sent = n;
   sdone = false;
   lastSortResult = null;
@@ -525,7 +558,11 @@ async function init() {
     console.error("Initialization error:", err);
     const fb = $("#fb");
     fb.className = "fb ng";
-    fb.textContent = t("loadError");
+    const msg = t("loadError");
+    fb.textContent =
+      msg === "loadError"
+        ? "Failed to load data. Please open via a web server (e.g., Live Server)."
+        : msg;
   }
 }
 
