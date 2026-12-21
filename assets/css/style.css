@@ -12,8 +12,6 @@
   --bad: #b8323a;
   --bad-bg: #fbe6e7;
   box-sizing: border-box;
-  padding-top: env(safe-area-inset-top, 0px);
-  padding-bottom: env(safe-area-inset-bottom, 0px);
   color-scheme: light;
 }
 
@@ -62,6 +60,7 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--ink);
+  padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
   font: 400 16px/1.7 "Noto Sans Thai", "Noto Sans Lao", "Zen Maru Gothic", system-ui, sans-serif;
 }
 
@@ -265,6 +264,7 @@ input[type="text"] {
 
 input[type="text"][readonly] {
   opacity: 0.75;
+  pointer-events: none;
 }
 
 .btn {
@@ -285,6 +285,40 @@ input[type="text"][readonly] {
 
 /* Mobile responsive adjustments */
 @media (max-width: 520px) {
+  main {
+    padding: 12px 12px 36px;
+  }
+
+  h1 {
+    font-size: 22px;
+  }
+
+  .sub {
+    font-size: 14px;
+    margin-bottom: 10px;
+  }
+
+  .tabs {
+    margin-bottom: 12px;
+  }
+
+  .chips {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    margin-bottom: 10px;
+  }
+
+  .chips::-webkit-scrollbar {
+    display: none;
+  }
+
+  .chip {
+    flex-shrink: 0;
+    font-size: 14px;
+    padding: 6px 12px;
+  }
+
   .card {
     padding: 16px;
   }
@@ -299,6 +333,11 @@ input[type="text"][readonly] {
 
   #qform .actions .btn {
     flex: 1;
+  }
+
+  .w {
+    font-size: 18px;
+    padding: 8px 12px;
   }
 }
 
@@ -392,6 +431,18 @@ td:first-child {
 }
 
 /* Sentence ordering game */
+#sth {
+  font-weight: 600;
+  margin: 4px 0 0;
+}
+
+.sort-note {
+  margin: 6px 0 0;
+  font-size: 13px;
+  color: var(--accent);
+  font-weight: 600;
+}
+
 .slot {
   min-height: 64px;
   border: 2px dashed var(--line);

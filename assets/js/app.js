@@ -8,6 +8,7 @@ const $$ = (s) => document.querySelectorAll(s);
 let verbs = [];
 let lessons = {};
 let sentences = [];
+let examples = {};
 let i18n = {};
 let lang = "en";
 
@@ -16,19 +17,19 @@ try {
   if (savedLang === "th" || savedLang === "la" || savedLang === "en") {
     lang = savedLang;
   }
-} catch (e) {}
+} catch {}
 
 // Score persistence in localStorage
 let S = { ok: 0, ng: 0, streak: 0, miss: {}, sok: 0, sng: 0 };
 try {
   const r = localStorage.getItem("jpverb");
   if (r) S = Object.assign(S, JSON.parse(r));
-} catch (e) {}
+} catch {}
 
 const save = () => {
   try {
     localStorage.setItem("jpverb", JSON.stringify(S));
-  } catch (e) {}
+  } catch {}
 };
 
 // Translation helper with {key} interpolation
@@ -69,6 +70,7 @@ function applyLanguage() {
   $("#ans").setAttribute("aria-label", t("ansLabel"));
   $("#skip").textContent = t("skip");
   $("#sortAskLabel").textContent = t("sortAsk");
+  $("#sortHardLabel").textContent = t("sortHardMode");
   $("#slot").setAttribute("aria-label", t("sortSlotLabel"));
   $("#chk").textContent = t("sortCheck");
   $("#shuf").textContent = t("sortShuffle");
@@ -93,6 +95,7 @@ function applyLanguage() {
 
   if (sent) {
     $("#sth").textContent = sent[1][lang];
+    updateSortNote();
     if (lastSortResult) {
       renderSortFeedback(lastSortResult);
     }
@@ -106,7 +109,7 @@ for (const btn of $$(".lang")) {
     lang = nextLang;
     try {
       localStorage.setItem("jpverb_lang", lang);
-    } catch (e) {}
+    } catch {}
     applyLanguage();
   });
 }
@@ -127,7 +130,6 @@ let L = "masu";
 let Q = "masu";
 let cur = null;
 let done = false;
-let prev = null;
 let lock = 0;
 
 function drawChips() {
@@ -144,6 +146,9 @@ function drawChips() {
       ask();
     };
     $("#chips").appendChild(b);
+    if (k === L) {
+      b.scrollIntoView({ inline: "center", block: "nearest" });
+    }
   }
   const r = document.createElement("button");
   r.type = "button";
@@ -156,6 +161,9 @@ function drawChips() {
     ask();
   };
   $("#chips").appendChild(r);
+  if (L === "random") {
+    r.scrollIntoView({ inline: "center", block: "nearest" });
+  }
 }
 
 function drawInfo() {
@@ -209,7 +217,6 @@ function ask() {
   Q = L === "random" ? ks[Math.floor(Math.random() * ks.length)] : L;
   drawInfo();
   cur = pick();
-  prev = cur;
   recentVerbs.push(cur.k);
   if (recentVerbs.length > RECENT_VERB_LIMIT) {
     recentVerbs.shift();
@@ -225,12 +232,16 @@ function ask() {
   const ans = $("#ans");
   ans.value = "";
   ans.readOnly = false;
+  ans.tabIndex = 0;
   ans.setAttribute("enterkeyhint", "go");
   ans.placeholder = "";
   $("#go").textContent = t("check");
   $("#skip").classList.remove("hide");
   $("#fb").className = "fb hide";
-  ans.focus({ preventScroll: true });
+  // Auto-focus only on fine-pointer devices (desktop) so mobile virtual keyboard stays closed until tapped
+  if (window.matchMedia("(pointer: fine)").matches) {
+    ans.focus({ preventScroll: true });
+  }
   stat();
 }
 
@@ -240,9 +251,11 @@ function stat() {
   $("#stat2").textContent = t("stat2", { sok: S.sok, n: S.sok + S.sng });
 }
 
-function renderQuizFeedback({ ok, got, want, alt, exIdx, group, lessonKey }) {
+function renderQuizFeedback({ ok, got, want, alt, exIdx, group, lessonKey, verbKey }) {
   const l = lessons[lessonKey];
-  const ex = l.ex[exIdx];
+  const verbEx = examples[verbKey];
+  const exJp = verbEx ? verbEx.jp.replace("{v}", want) + "。" : l.ex[exIdx][0];
+  const exMean = verbEx ? verbEx[lang] : l.ex[exIdx][1][lang];
   const fb = $("#fb");
   fb.className = "fb " + (ok ? "ok" : "ng");
   fb.innerHTML =
@@ -260,9 +273,9 @@ function renderQuizFeedback({ ok, got, want, alt, exIdx, group, lessonKey }) {
     l.rule[lang][String(group)] +
     "</p>" +
     '<p class="jp">' +
-    ex[0] +
+    exJp +
     ' <span style="color:var(--muted)">' +
-    ex[1][lang] +
+    exMean +
     "</span></p>";
   if (!ok && got) $("#mine").textContent = got;
 }
@@ -302,8 +315,10 @@ function check(skip) {
   save();
   done = true;
   lock = Date.now() + 350;
-  // Use readOnly instead of disabled so mobile keyboards/focus behave cleanly
+  // Use readOnly + tabIndex=-1 and blur so mobile keyboards stay dismissed after answering
   ans.readOnly = true;
+  ans.tabIndex = -1;
+  ans.blur();
   ans.setAttribute("enterkeyhint", "next");
   $("#go").textContent = t("next");
   $("#skip").classList.add("hide");
@@ -316,6 +331,7 @@ function check(skip) {
     exIdx: Math.floor(Math.random() * l.ex.length),
     group: cur.g,
     lessonKey: Q,
+    verbKey: cur.k,
   };
   renderQuizFeedback(lastQuizResult);
   stat();
@@ -334,6 +350,7 @@ $("#skip").onclick = () => check(true);
 // Keyboard handling: IME-safe romaji conversion with cursor preservation
 let composing = false;
 const ansInput = $("#ans");
+ansInput.setAttribute("autocapitalize", "off");
 
 function convertInputWithCursor() {
   if (ansInput.readOnly) return;
@@ -346,7 +363,7 @@ function convertInputWithCursor() {
     const nextPos = Math.min(converted.length, before.length);
     try {
       ansInput.setSelectionRange(nextPos, nextPos);
-    } catch (e) {}
+    } catch {}
   }
 }
 
@@ -410,9 +427,87 @@ function shuffle(a) {
 }
 
 let sentenceDeck = [];
+let activeDecoyCount = 0;
+
+function isSortHard() {
+  return $("#shard").checked;
+}
+
+function updateSortNote() {
+  const note = $("#sortNote");
+  if (activeDecoyCount > 0) {
+    note.textContent = t("sortDecoyNote", { n: activeDecoyCount });
+    note.classList.remove("hide");
+  } else {
+    note.textContent = "";
+    note.classList.add("hide");
+  }
+}
+
+// Generate realistic particle or verb-ending decoy tokens not present in the sentence
+function makeDecoys(words, count = 2) {
+  const used = new Set(words);
+  const candidates = [];
+  const particleSwaps = [
+    ["を", "に"],
+    ["に", "で"],
+    ["で", "に"],
+    ["へ", "に"],
+    ["が", "を"],
+    ["と", "から"],
+    ["は", "が"],
+  ];
+  const endingSwaps = [
+    ["ます", "ません"],
+    ["ません", "ます"],
+    ["ました", "ませんでした"],
+    ["ています", "ていません"],
+    ["ください", "ないでください"],
+    ["いけません", "いいです"],
+    ["いいですか", "いけません"],
+    ["あります", "ありません"],
+    ["できます", "できません"],
+  ];
+
+  for (const w of words) {
+    for (const [from, to] of particleSwaps) {
+      if (w.endsWith(from) && w.length > from.length) {
+        const alt = w.slice(0, -from.length) + to;
+        if (!used.has(alt)) candidates.push(alt);
+      }
+    }
+    for (const [from, to] of endingSwaps) {
+      if (w.endsWith(from) && w.length > from.length) {
+        const alt = w.slice(0, -from.length) + to;
+        if (!used.has(alt)) candidates.push(alt);
+      }
+    }
+  }
+
+  const fallbackDecoys = ["まで", "から", "にも", "では", "ません", "でした", "ないで"];
+  for (const d of fallbackDecoys) {
+    if (!used.has(d)) candidates.push(d);
+  }
+
+  const unique = [...new Set(candidates)];
+  const picked = [];
+  while (picked.length < count && unique.length) {
+    const idx = Math.floor(Math.random() * unique.length);
+    picked.push(unique.splice(idx, 1)[0]);
+  }
+  return picked;
+}
+
+function getEligibleSentenceIndices() {
+  if (!isSortHard()) return sentences.map((_, i) => i);
+  const hardIndices = sentences
+    .map((s, i) => (s[0].length >= 4 ? i : -1))
+    .filter((i) => i !== -1);
+  return hardIndices.length ? hardIndices : sentences.map((_, i) => i);
+}
 
 function refillSentenceDeck() {
-  sentenceDeck = sentences.map((_, i) => i);
+  sentenceDeck = getEligibleSentenceIndices();
   for (let i = sentenceDeck.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
     [sentenceDeck[i], sentenceDeck[j]] = [sentenceDeck[j], sentenceDeck[i]];
@@ -433,8 +528,15 @@ function newSentence() {
   sdone = false;
   lastSortResult = null;
   slot = [];
-  pool = shuffle(n[0].map((w, i) => ({ w, i })));
+  const decoys = isSortHard() ? makeDecoys(n[0], 2) : [];
+  activeDecoyCount = decoys.length;
+  const tokens = [
+    ...n[0].map((w, i) => ({ w, i, decoy: false })),
+    ...decoys.map((w) => ({ w, i: -1, decoy: true })),
+  ];
+  pool = shuffle(tokens);
   $("#sth").textContent = n[1][lang];
+  updateSortNote();
   $("#sfb").className = "fb hide";
   $("#chk").classList.remove("hide");
   $("#nxt").classList.add("hide");
@@ -463,11 +565,11 @@ function drawSort() {
   }
 }
 
-function renderSortFeedback({ needAll, ok, userWords, answerWords, meaning }) {
+function renderSortFeedback({ needAll, needCount, ok, userWords, answerWords, meaning }) {
   const fb = $("#sfb");
   if (needAll) {
     fb.className = "fb ng";
-    fb.textContent = t("sortNeedAll");
+    fb.textContent = needCount ? t("sortNeedCount", { n: needCount }) : t("sortNeedAll");
     return;
   }
   fb.className = "fb " + (ok ? "ok" : "ng");
@@ -483,6 +585,11 @@ function renderSortFeedback({ needAll, ok, userWords, answerWords, meaning }) {
     "</p>";
 }
 
+$("#shard").onchange = () => {
+  sentenceDeck = [];
+  newSentence();
+};
+
 $("#shuf").onclick = () => {
   if (sdone) return;
   pool = shuffle([...pool, ...slot.splice(0)]);
@@ -492,12 +599,21 @@ $("#shuf").onclick = () => {
 };
 
 $("#chk").onclick = () => {
-  if (pool.length || !slot.length) {
+  const needLen = sent[0].length;
+  if (activeDecoyCount > 0) {
+    if (slot.length < needLen) {
+      lastSortResult = { needAll: true, needCount: needLen };
+      renderSortFeedback(lastSortResult);
+      return;
+    }
+  } else if (pool.length || !slot.length) {
     lastSortResult = { needAll: true };
     renderSortFeedback(lastSortResult);
     return;
   }
-  const ok = slot.every((c, i) => c.i === i);
+  const ok =
+    slot.length === needLen &&
+    slot.every((c, i) => !c.decoy && c.i === i);
   sdone = true;
   ok ? S.sok++ : S.sng++;
   save();
@@ -520,27 +636,30 @@ $("#nxt").onclick = newSentence;
 // Bootstrap app by loading JSON data files
 async function init() {
   try {
-    const [i18nRes, verbsRes, lessonsRes, sentencesRes] = await Promise.all([
+    const [i18nRes, verbsRes, lessonsRes, sentencesRes, examplesRes] = await Promise.all([
       fetch("./data/i18n.json"),
       fetch("./data/verbs.json"),
       fetch("./data/lessons.json"),
       fetch("./data/sentences.json"),
+      fetch("./data/examples.json"),
     ]);
 
-    if (!i18nRes.ok || !verbsRes.ok || !lessonsRes.ok || !sentencesRes.ok) {
+    if (!i18nRes.ok || !verbsRes.ok || !lessonsRes.ok || !sentencesRes.ok || !examplesRes.ok) {
       throw new Error("Failed to load data files");
     }
 
-    const [rawI18n, rawVerbs, rawLessons, rawSentences] = await Promise.all([
+    const [rawI18n, rawVerbs, rawLessons, rawSentences, rawExamples] = await Promise.all([
       i18nRes.json(),
       verbsRes.json(),
       lessonsRes.json(),
       sentencesRes.json(),
+      examplesRes.json(),
     ]);
 
     i18n = rawI18n;
     verbs = rawVerbs.map(([k, j, meanings, g, o]) => ({ k, j, meanings, g, o }));
     sentences = rawSentences;
+    examples = rawExamples;
 
     // Attach conjugation functions and skip predicates to loaded lesson metadata
     lessons = {};
@@ -550,6 +669,11 @@ async function init() {
         f: conjugators[key],
         skip: Array.isArray(data.skip) ? (v) => data.skip.includes(v.k) : undefined,
       };
+    }
+
+    // Collapse grammar info card by default on mobile so the quiz card stays above the fold
+    if (window.matchMedia("(max-width: 520px)").matches) {
+      $("#info").open = false;
     }
 
     applyLanguage();

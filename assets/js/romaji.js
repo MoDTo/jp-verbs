@@ -29,7 +29,6 @@ Object.assign(M, {
   yo: "よ",
   wa: "わ",
   wo: "を",
-  nn: "ん",
   shi: "し",
   chi: "ち",
   tsu: "つ",
@@ -39,8 +38,13 @@ Object.assign(M, {
 
 const yo = {
   sh: "し",
+  sy: "し",
   ch: "ち",
+  ty: "ち",
+  cy: "ち",
   j: "じ",
+  jy: "じ",
+  zy: "じ",
   ky: "き",
   gy: "ぎ",
   ny: "に",
@@ -75,7 +79,7 @@ export function toKana(s, fin) {
       i++;
       continue;
     }
-    if (c === s[i + 1] && !"aiueon".includes(c)) {
+    if (s.slice(i, i + 3) === "tch" || (c === s[i + 1] && !"aiueon".includes(c))) {
       o += "っ";
       i++;
       continue;
@@ -96,10 +100,18 @@ export function toKana(s, fin) {
       i++;
       continue;
     }
-    if (c === "n" && (i + 1 < s.length ? !"aiueoy".includes(s[i + 1]) : fin)) {
-      o += "ん";
-      i++;
-      continue;
+    if (c === "n") {
+      // Handle 'nn' before vowels (e.g. konna -> こんな) vs standalone 'nn' -> ん
+      if (s[i + 1] === "n") {
+        o += "ん";
+        i += i + 2 < s.length && "aiueoy".includes(s[i + 2]) ? 1 : 2;
+        continue;
+      }
+      if (i + 1 < s.length ? !"aiueoy".includes(s[i + 1]) : fin) {
+        o += "ん";
+        i++;
+        continue;
+      }
     }
     o += c;
     i++;

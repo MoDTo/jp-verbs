@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>Japanese Verb Conjugation</title>
 <meta name="claude:search" content="Japanese verb conjugation practice app with automatic romaji-to-hiragana conversion, rules and examples for ます, て, ています, ない, た forms, plus a sentence builder game. Supports EN, TH, and LA.">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=Noto+Sans+Thai:wght@400;600;700&family=Noto+Sans+Lao:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/style.css">
@@ -44,7 +44,7 @@
 <p class="read" id="read"></p>
 <div class="meta"><span class="tag" id="th"></span><span class="tag" id="grp"></span></div>
 <form id="qform" class="row" novalidate>
-<input type="text" id="ans" inputmode="text" enterkeyhint="go" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="" aria-label="Answer">
+<input type="text" id="ans" inputmode="text" enterkeyhint="go" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="" aria-label="Answer">
 <div class="actions">
 <button type="submit" class="btn" id="go">Check</button>
 <button type="button" class="btn ghost" id="skip">Skip</button>
@@ -56,9 +56,11 @@
 
 <section id="p2" class="hide">
 <div class="stat"><span id="stat2"></span></div>
+<label class="opt"><input type="checkbox" id="shard"> <span id="sortHardLabel">Hard mode (decoy words + longer sentences)</span></label>
 <div class="card">
 <p class="ask" id="sortAskLabel">Arrange the words to mean</p>
-<p style="font-weight:600;margin:4px 0 0" id="sth"></p>
+<p id="sth"></p>
+<p class="sort-note hide" id="sortNote"></p>
 <div class="slot" id="slot" aria-label="Arranged sentence"></div>
 <div class="pool" id="pool"></div>
 <div class="row actions-wrap">
